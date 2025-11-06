@@ -9,7 +9,6 @@ import {
   SidebarFooter,
   SidebarContent,
   SidebarGroup,
-  SidebarGroupLabel,
 } from "@/components/ui/sidebar";
 import { Logo } from "@/components/icons";
 import {
@@ -18,8 +17,10 @@ import {
   Settings,
   Bell,
   User,
+  Power,
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 
 export function MainSidebar() {
   const pathname = usePathname();
@@ -61,9 +62,9 @@ export function MainSidebar() {
       </SidebarContent>
       <SidebarFooter>
         <SidebarGroup>
-          <div className="flex items-center gap-3 p-2 rounded-lg hover:bg-sidebar-accent">
+           <div className="flex items-center gap-3 p-2 rounded-lg hover:bg-sidebar-accent">
             <Avatar className="h-9 w-9">
-              <AvatarImage src="https://picsum.photos/seed/1/100/100" alt="@shadcn" />
+              <AvatarImage src="https://picsum.photos/seed/1/100/100" data-ai-hint="profile avatar" alt="Admin" />
               <AvatarFallback>
                 <User/>
               </AvatarFallback>
@@ -74,6 +75,10 @@ export function MainSidebar() {
             </div>
           </div>
         </SidebarGroup>
+         <Button variant="ghost" className="w-full justify-start">
+            <Power className="mr-2 h-4 w-4" />
+            Logout
+          </Button>
       </SidebarFooter>
     </>
   );

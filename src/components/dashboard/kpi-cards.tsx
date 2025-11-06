@@ -7,7 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Zap, BatteryCharging, Gauge, Flame } from "lucide-react";
+import { Zap, BatteryCharging, Gauge, Flame, TrendingUp, TrendingDown } from "lucide-react";
 import { getKpiData, type KpiData } from "@/lib/data";
 
 export function KpiCards() {
@@ -20,7 +20,7 @@ export function KpiCards() {
     };
 
     fetchData();
-    const interval = setInterval(fetchData, 5000); // Update every 5 seconds
+    const interval = setInterval(fetchData, 5000); 
 
     return () => clearInterval(interval);
   }, []);
@@ -30,61 +30,29 @@ export function KpiCards() {
       title: "Power Generated",
       value: data ? `${data.power.toFixed(2)} W` : "...",
       icon: Zap,
-      description:
-        data && data.powerTrend >= 0
-          ? `+${data.powerTrend.toFixed(1)}%`
-          : `${data?.powerTrend.toFixed(1)}%`,
-      color:
-        data && data.powerTrend >= 0
-          ? "text-accent-foreground"
-          : "text-destructive",
-      bgColor:
-        data && data.powerTrend >= 0 ? "bg-accent" : "bg-destructive/20",
+      trend: data ? data.powerTrend : 0,
+      description: "vs last hour",
     },
     {
       title: "Battery Level",
       value: data ? `${data.battery.toFixed(0)}%` : "...",
       icon: BatteryCharging,
-      description:
-        data && data.batteryTrend >= 0
-          ? `+${data.batteryTrend.toFixed(1)}%`
-          : `${data?.batteryTrend.toFixed(1)}%`,
-       color:
-        data && data.batteryTrend >= 0
-          ? "text-accent-foreground"
-          : "text-destructive",
-      bgColor:
-        data && data.batteryTrend >= 0 ? "bg-accent" : "bg-destructive/20",
+      trend: data ? data.batteryTrend : 0,
+      description: "vs last charge",
     },
     {
       title: "Efficiency",
       value: data ? `${data.efficiency.toFixed(1)}%` : "...",
       icon: Gauge,
-      description:
-        data && data.efficiencyTrend >= 0
-          ? `+${data.efficiencyTrend.toFixed(1)}%`
-          : `${data?.efficiencyTrend.toFixed(1)}%`,
-      color:
-        data && data.efficiencyTrend >= 0
-          ? "text-accent-foreground"
-          : "text-destructive",
-      bgColor:
-        data && data.efficiencyTrend >= 0 ? "bg-accent" : "bg-destructive/20",
+      trend: data ? data.efficiencyTrend : 0,
+      description: "vs last hour",
     },
     {
       title: "Heat Recovered",
       value: data ? `${data.heat.toFixed(2)} kWh` : "...",
       icon: Flame,
-      description:
-        data && data.heatTrend >= 0
-          ? `+${data.heatTrend.toFixed(1)}%`
-          : `${data?.heatTrend.toFixed(1)}%`,
-      color:
-        data && data.heatTrend >= 0
-          ? "text-accent-foreground"
-          : "text-destructive",
-      bgColor:
-        data && data.heatTrend >= 0 ? "bg-accent" : "bg-destructive/20",
+      trend: data ? data.heatTrend : 0,
+      description: "total today",
     },
   ];
 
@@ -97,15 +65,21 @@ export function KpiCards() {
         >
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">{kpi.title}</CardTitle>
-            <kpi.icon className="h-4 w-4 text-muted-foreground" />
+            <kpi.icon className="h-5 w-5 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{kpi.value}</div>
-            <p
-              className={`text-xs text-muted-foreground inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${kpi.bgColor} ${kpi.color}`}
-            >
-              {kpi.description} vs last hour
-            </p>
+            <div className="flex items-center text-xs text-muted-foreground">
+              <span
+                className={`flex items-center gap-1 font-medium ${
+                  kpi.trend >= 0 ? "text-green-600" : "text-destructive"
+                }`}
+              >
+                {kpi.trend >= 0 ? <TrendingUp className="h-4 w-4" /> : <TrendingDown className="h-4 w-4" />}
+                {kpi.trend.toFixed(1)}%
+              </span>
+              <span className="ml-2">{kpi.description}</span>
+            </div>
           </CardContent>
         </Card>
       ))}
